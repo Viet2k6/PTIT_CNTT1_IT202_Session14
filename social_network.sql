@@ -149,16 +149,13 @@ begin
             values (p_follower_id, p_followed_id, 'Đã follow trước đó');
             rollback;
         else
-            -- thêm vào bảng followers
             insert into followers (follower_id, followed_id)
             values (p_follower_id, p_followed_id);
 
-            -- tăng following_count cho follower
             update users
             set following_count = following_count + 1
             where user_id = p_follower_id;
 
-            -- tăng followers_count cho followed
             update users
             set followers_count = followers_count + 1
             where user_id = p_followed_id;
